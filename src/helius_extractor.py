@@ -5,7 +5,6 @@ import time
 from datetime import datetime
 from dotenv import load_dotenv
 
-# --- Step 1: Load environment variables ---
 load_dotenv()
 HELIUS_API_KEY = os.getenv('HELIUS_API_KEY')
 
@@ -13,7 +12,7 @@ if not HELIUS_API_KEY:
     print("Error: Helius API key not found. Make sure it's set in your .env file.")
     exit(1)
 
-# --- Configuration ---
+# Configuration
 # Target Wallet Address (Tracking a specific trader)
 ADDRESS = "DwAYhRq7K5Yt9WQa6Lv7eLtQDuWEaMrmYJSudR4YrR1F" 
 BASE_URL = f"https://api.helius.xyz/v0/addresses/{ADDRESS}/transactions"

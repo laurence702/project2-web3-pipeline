@@ -20,7 +20,7 @@ def process_data(file_path):
         # The user who paid the fee is usually the one initiating the swap
         trader = tx.get('feePayer') 
 
-        # 1. Process Token Transfers (ERC20s, SPL tokens)
+        # Process Token Transfers (ERC20s, SPL tokens)
         if 'tokenTransfers' in tx:
             for t in tx['tokenTransfers']:
                 amount = t.get('tokenAmount')
@@ -28,9 +28,9 @@ def process_data(file_path):
                 
                 direction = 'UNKNOWN'
                 if t.get('toUserAccount') == trader:
-                    direction = 'IN' # Received (Bought)
+                    direction = 'IN' 
                 elif t.get('fromUserAccount') == trader:
-                    direction = 'OUT' # Sent (Sold)
+                    direction = 'OUT'
                 
                 rows.append({
                     'signature': signature,
@@ -42,7 +42,7 @@ def process_data(file_path):
                     'trader': trader
                 })
 
-        # 2. Process Native Transfers (SOL)
+        # Process Native Transfers (SOL)
         if 'nativeTransfers' in tx:
             for t in tx['nativeTransfers']:
                 # Native amount is in Lamports (1 SOL = 10^9 Lamports)
@@ -71,7 +71,6 @@ def process_data(file_path):
 def aggregate_trades(df):
     trades = []
     # Group by signature to process each trade transaction individually
-    print(f"the type of signature is: {type(df.groupby('signature'))}")
     for signature, group in df.groupby('signature'):
         timestamp = group['timestamp'].iloc[0]
         trader = group['trader'].iloc[0]
